@@ -1,0 +1,105 @@
+[build-system]
+requires = ["setuptools>=75.6.0", "setuptools_scm[toml]>=5.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ape-blockmachine"
+description = "ape-blockmachine: blockmachine RPC provider plugin for Ape"
+readme = "README.md"
+authors = [
+    {name = "BlockMachine"}
+]
+license = "Apache-2.0"
+keywords = ["ethereum", "ape", "apeworx", "rpc", "blockmachine"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "Natural Language :: English",
+    "Operating System :: MacOS",
+    "Operating System :: POSIX",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+]
+requires-python = ">=3.10"
+dependencies = [
+    "eth-ape>=0.8.56,<0.9",
+    "web3",  # Use same version as eth-ape
+    "requests>=2.32.3,<3",
+]
+dynamic = ["version"]
+
+[project.urls]
+Homepage = "https://blockmachine.io"
+
+[dependency-groups]
+docs = [
+    "sphinx-ape",
+]
+test = [
+    "ape-arbitrum",
+    "ape-base",
+    "ape-bsc",
+    "ape-optimism",
+    "ape-polygon",
+    "pytest>=6.0",
+    "pytest-cov",
+    "pytest-mock",
+    "websocket-client",
+]
+lint = [
+    "mypy>=1.15.0,<2",
+    "types-requests",
+    "ruff>=0.9.0",
+    "mdformat>=0.7.22",
+    "mdformat-gfm>=0.3.5",
+    "mdformat-frontmatter>=0.4.1",
+    "mdformat-pyproject>=0.0.2",
+]
+dev = [
+    {include-group = "test"},
+    {include-group = "lint"},
+    {include-group = "docs"},
+]
+
+[tool.setuptools]
+include-package-data = true
+
+[tool.setuptools.packages.find]
+include = ["ape_blockmachine*"]
+
+[tool.setuptools.package-data]
+ape_blockmachine = ["py.typed"]
+
+[tool.setuptools_scm]
+write_to = "ape_blockmachine/version.py"
+fallback_version = "0.1.0.dev0"
+
+[tool.mypy]
+exclude = "build/"
+plugins = ["pydantic.mypy"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "W", "F", "I", "N", "UP", "B", "C4", "T20", "PT", "RET", "SIM", "ARG"]
+
+[tool.ruff.lint.per-file-ignores]
+"version.py" = ["ALL"]
+"__init__.py" = ["F401"]
+"ape_blockmachine/exceptions.py" = ["N818"]
+"tests/**/*.py" = ["ARG001", "ARG002"]
+
+[tool.ruff.lint.isort]
+force-wrap-aliases = true
+combine-as-imports = true
+
+[tool.pytest.ini_options]
+python_files = "test_*.py"
+testpaths = "tests"
+markers = "integration: talks to the live blockmachine endpoints"
+addopts = "-m 'not integration'"
