@@ -38,7 +38,7 @@ pip install ape-blockmachine
 You can clone the repository and install for development:
 
 ```bash
-git clone <repository-url> ape-blockmachine
+git clone https://github.com/MahdiPresario001/ape-blockmachine.git
 cd ape-blockmachine
 uv sync --group dev
 ```

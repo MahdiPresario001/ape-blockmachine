@@ -33,6 +33,8 @@ dynamic = ["version"]
 
 [project.urls]
 Homepage = "https://blockmachine.io"
+Repository = "https://github.com/MahdiPresario001/ape-blockmachine"
+Issues = "https://github.com/MahdiPresario001/ape-blockmachine/issues"
 
 [dependency-groups]
 docs = [
