@@ -15,7 +15,7 @@ The `ape-blockmachine` plugin supports the following ecosystems (mainnets only):
 ## Dependencies
 
 - [Python 3](https://www.python.org/downloads) version 3.10 or greater.
-- [Ape](https://github.com/ApeWorX/ape) 0.8.
+- [Ape](https://github.com/ApeWorX/ape) 0.8. Versions follow Ape's: `ape-blockmachine` 0.8.x works with Ape 0.8.x.
 
 ## Installation
 
